@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://modern-blog-cloudflare.pages.dev/sitemap-index.xml

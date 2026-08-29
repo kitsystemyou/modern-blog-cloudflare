@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="avatar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#avatar-bg)" />
+  <!-- stylized dev icon / monogram -->
+  <circle cx="100" cy="80" r="35" fill="#ffffff" opacity="0.9" />
+  <path d="M50 160 C50 125, 80 115, 100 115 C120 115, 150 125, 150 160 Z" fill="#ffffff" opacity="0.9" />
+  <circle cx="135" cy="135" r="14" fill="#10b981" stroke="#ffffff" stroke-width="3" />
+</svg>

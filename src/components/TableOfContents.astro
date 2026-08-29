@@ -1,0 +1,57 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { List } from '@lucide/astro';
+
+export interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{toc.length > 0 && (
+  <nav class="toc-container rounded-2xl border border-slate-200/80 bg-white/70 p-5 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/60 shadow-xs">
+    <div class="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <List class="w-4 h-4 text-primary-500" />
+      <span>Table of Contents</span>
+    </div>
+    <ul class="space-y-1.5 text-xs">
+      {toc.map((heading) => (
+        <li class={heading.depth === 3 ? 'pl-3' : ''}>
+          <a
+            href={`#${heading.slug}`}
+            class="toc-link block py-1 text-slate-600 transition-colors hover:text-primary-600 dark:text-slate-400 dark:hover:text-primary-400 leading-snug"
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script>
+  // Active TOC scroll spy
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.toc-link').forEach((link) => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('text-primary-600', 'font-medium', 'dark:text-primary-400');
+            } else {
+              link.classList.remove('text-primary-600', 'font-medium', 'dark:text-primary-400');
+            }
+          });
+        }
+      });
+    },
+    { rootMargin: '-80px 0px -60% 0px' }
+  );
+
+  document.querySelectorAll('article h2, article h3').forEach((heading) => {
+    observer.observe(heading);
+  });
+</script>

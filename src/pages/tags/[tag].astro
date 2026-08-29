@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { Hash, ArrowLeft } from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const publishedPosts = allPosts.filter((p) => import.meta.env.DEV || !p.data.draft);
+
+  const tagsMap = new Map<string, { originalTag: string; posts: typeof publishedPosts }>();
+
+  publishedPosts.forEach((post) => {
+    post.data.tags.forEach((tag) => {
+      const lower = tag.toLowerCase();
+      if (!tagsMap.has(lower)) {
+        tagsMap.set(lower, { originalTag: tag, posts: [] });
+      }
+      tagsMap.get(lower)!.posts.push(post);
+    });
+  });
+
+  return Array.from(tagsMap.entries()).map(([tagLower, { originalTag, posts }]) => ({
+    params: { tag: tagLower },
+    props: {
+      tagName: originalTag,
+      posts: posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Posts tagged #${tagName}`}
+  description={`Articles and tutorials tagged with ${tagName}`}
+>
+  <div class="space-y-8">
+    <Breadcrumb
+      items={[
+        { label: 'Tags', href: '/tags' },
+        { label: `#${tagName}` },
+      ]}
+    />
+
+    <!-- Header -->
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+          <Hash class="w-6 h-6" />
+        </div>
+        <div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            #{tagName}
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            {posts.length} {posts.length === 1 ? 'article' : 'articles'} found
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+      {posts.map((post) => (
+        <BlogCard post={post} />
+      ))}
+    </div>
+
+    <div class="pt-8 border-t border-slate-200/80 dark:border-slate-800">
+      <a
+        href="/tags"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+      >
+        <ArrowLeft class="w-4 h-4" />
+        <span>Back to all tags</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,48 @@
+{
+  "name": "modern-blog-cloudflare",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Modern blog built with Astro, Decap CMS, and Cloudflare Pages/Zero Trust",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cms": "decap-server",
+    "dev:all": "npx concurrently \"npm run dev\" \"npm run cms\"",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitsystemyou/modern-blog-cloudflare.git"
+  },
+  "keywords": [
+    "astro",
+    "decap-cms",
+    "cloudflare-pages",
+    "cloudflare-zero-trust",
+    "blog",
+    "tailwind"
+  ],
+  "author": "kitsystemyou",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "concurrently": "^9.2.4",
+    "decap-server": "^3.10.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.127.1"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.2.0",
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.2.1",
+    "@lucide/astro": "^1.37.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^5.18.2",
+    "date-fns": "^4.4.0",
+    "reading-time": "^1.5.0",
+    "tailwindcss": "^4.3.3"
+  }
+}

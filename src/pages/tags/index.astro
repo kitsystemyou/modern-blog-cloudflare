@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TagBadge from '@/components/TagBadge.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { Tags, Hash } from '@lucide/astro';
+
+const allPosts = await getCollection('blog');
+const publishedPosts = allPosts.filter((p) => import.meta.env.DEV || !p.data.draft);
+
+const tagCounts = publishedPosts.reduce<Record<string, number>>((acc, post) => {
+  post.data.tags.forEach((tag) => {
+    acc[tag] = (acc[tag] || 0) + 1;
+  });
+  return acc;
+}, {});
+
+const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<BaseLayout
+  title="All Tags"
+  description="Browse all topic tags and categories across blog articles."
+>
+  <div class="space-y-8">
+    <Breadcrumb items={[{ label: 'Tags' }]} />
+
+    <div class="space-y-4">
+      <div class="inline-flex items-center gap-2 rounded-full border border-primary-500/30 bg-primary-50/50 px-3 py-1 text-xs font-medium text-primary-700 dark:border-primary-500/20 dark:bg-primary-950/40 dark:text-primary-300">
+        <Tags class="w-3.5 h-3.5" />
+        <span>{sortedTags.length} Unique Tags</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+        Explore by Topics &amp; Tags
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+        Select a tag below to find all associated articles, tutorials, and notes.
+      </p>
+    </div>
+
+    <!-- Tags Cloud / Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+      {sortedTags.map(([tag, count]) => (
+        <a
+          href={`/tags/${encodeURIComponent(tag.toLowerCase())}`}
+          class="group flex items-center justify-between p-4 rounded-xl border border-slate-200/80 bg-white/70 hover:bg-white hover:border-primary-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:bg-slate-900 dark:hover:border-primary-700/60 transition-all"
+        >
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Hash class="w-4 h-4" />
+            </div>
+            <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+              {tag}
+            </span>
+          </div>
+
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+            {count} {count === 1 ? 'post' : 'posts'}
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

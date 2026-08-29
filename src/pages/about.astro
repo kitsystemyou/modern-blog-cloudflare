@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE_CONFIG } from '@/utils/site.config';
+import Github from '@/components/icons/Github.astro';
+import { Globe, Mail, Code, Server, Shield, Sparkles, Terminal, CheckCircle2 } from '@lucide/astro';
+
+const skills = {
+  frontend: ['Astro 5', 'TypeScript', 'Tailwind CSS v4', 'React', 'Next.js', 'HTML5 / CSS3'],
+  edgeBackend: ['Cloudflare Pages', 'Cloudflare Workers', 'Hono', 'Node.js', 'REST / GraphQL'],
+  infraSecurity: ['Cloudflare Zero Trust', 'GitHub Actions CI/CD', 'Git-based CMS', 'Docker', 'Wrangler'],
+};
+---
+
+<BaseLayout
+  title="About Me"
+  description={`Profile and background of ${SITE_CONFIG.author}, software engineer and creator of ${SITE_CONFIG.title}.`}
+>
+  <div class="space-y-12 max-w-4xl mx-auto">
+    <Breadcrumb items={[{ label: 'About' }]} />
+
+    <!-- Profile Header Card -->
+    <div class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/70 p-8 sm:p-10 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/60 shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+        <img
+          src={SITE_CONFIG.avatar}
+          alt={SITE_CONFIG.author}
+          class="w-32 h-32 rounded-2xl object-cover border-2 border-primary-500/30 shadow-lg shadow-primary-500/10"
+        />
+
+        <div class="flex-1 text-center sm:text-left space-y-4">
+          <div>
+            <h1 class="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+              {SITE_CONFIG.author}
+            </h1>
+            <p class="text-primary-600 dark:text-primary-400 font-medium text-sm mt-1">
+              Software Engineer &amp; Edge Architecture Enthusiast
+            </p>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+            {SITE_CONFIG.bio} Webフロントエンドからエッジコンピューティング、クラウドセキュリティまで幅広く探求し、高速で保守性の高いアーキテクチャの構築を目指しています。
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
+            <a
+              href={SITE_CONFIG.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors"
+            >
+              <Github class="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="/blog"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors"
+            >
+              <Terminal class="w-4 h-4" />
+              <span>Articles</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack / Skills Grid -->
+    <div class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">
+        Tech Stack &amp; Skills
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Frontend -->
+        <div class="rounded-2xl border border-slate-200/80 bg-white/60 p-6 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/40 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <Code class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Frontend</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            {skills.frontend.map((item) => (
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-primary-500 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Edge & Backend -->
+        <div class="rounded-2xl border border-slate-200/80 bg-white/60 p-6 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/40 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <Server class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Edge &amp; Backend</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            {skills.edgeBackend.map((item) => (
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-sky-500 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Infrastructure & Security -->
+        <div class="rounded-2xl border border-slate-200/80 bg-white/60 p-6 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/40 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <Shield class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Infra &amp; Security</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            {skills.infraSecurity.map((item) => (
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- About this blog architecture -->
+    <div class="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white/90 to-primary-50/40 p-8 sm:p-10 backdrop-blur-xs dark:border-slate-800 dark:from-slate-900/90 dark:to-primary-950/20 space-y-6">
+      <div class="flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm">
+        <Sparkles class="w-4 h-4" />
+        <span>Architecture &amp; Philosophy</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+        About This Blog Application
+      </h2>
+
+      <div class="prose prose-slate dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed">
+        <p>
+          本ブログは、以下の3大原則に基づいて構築されています：
+        </p>
+        <ol>
+          <li>
+            <strong>ゼロ・サーバーメンテナンス:</strong> データベースや常時稼働サーバーを持たず、すべてのコンテンツを GitHub 上の Markdown として管理。
+          </li>
+          <li>
+            <strong>グローバル・エッジ配信:</strong> Cloudflare Pages のエッジネットワークを活用し、世界中どこからでもミリ秒単位の高速レスポンスを実現。
+          </li>
+          <li>
+            <strong>エンタープライズ・セキュリティ:</strong> Decap CMS の管理画面を Cloudflare Zero Trust (Access) で多要素認証保護。
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+import { Search as SearchIcon, X } from '@lucide/astro';
+---
+
+<div class="relative w-full max-w-md">
+  <div class="relative flex items-center">
+    <SearchIcon class="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
+    <input
+      type="text"
+      id="blog-search-input"
+      placeholder="Search articles by title, tag, or topic..."
+      class="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 bg-white/80 dark:bg-slate-900/80 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all shadow-2xs"
+    />
+    <button
+      id="blog-search-clear"
+      type="button"
+      class="absolute right-3 hidden text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-md transition-colors"
+      aria-label="Clear search"
+    >
+      <X class="w-4 h-4" />
+    </button>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('blog-search-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('blog-search-clear') as HTMLButtonElement | null;
+  const postCards = document.querySelectorAll<HTMLElement>('.blog-post-card-item');
+  const emptyState = document.getElementById('search-empty-state');
+  const searchCount = document.getElementById('search-results-count');
+
+  if (searchInput) {
+    const handleSearch = () => {
+      const query = searchInput.value.trim().toLowerCase();
+
+      if (clearBtn) {
+        if (query.length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      let visibleCount = 0;
+      postCards.forEach((card) => {
+        const title = card.getAttribute('data-title')?.toLowerCase() || '';
+        const description = card.getAttribute('data-desc')?.toLowerCase() || '';
+        const tags = card.getAttribute('data-tags')?.toLowerCase() || '';
+
+        const matches = title.includes(query) || description.includes(query) || tags.includes(query);
+
+        if (matches) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        if (visibleCount === 0 && query.length > 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      if (searchCount) {
+        if (query.length > 0) {
+          searchCount.textContent = `Found ${visibleCount} result${visibleCount === 1 ? '' : 's'}`;
+          searchCount.classList.remove('hidden');
+        } else {
+          searchCount.classList.add('hidden');
+        }
+      }
+    };
+
+    searchInput.addEventListener('input', handleSearch);
+
+    clearBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      handleSearch();
+      searchInput.focus();
+    });
+  }
+</script>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#311042" />
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg1)" />
+  <!-- subtle grid -->
+  <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.05" />
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid1)" />
+  <!-- Glowing shapes -->
+  <circle cx="950" cy="180" r="180" fill="#6366f1" opacity="0.25" filter="blur(60px)" />
+  <circle cx="300" cy="450" r="200" fill="#ec4899" opacity="0.2" filter="blur(80px)" />
+  <!-- Center Card Illustration -->
+  <rect x="250" y="140" width="700" height="350" rx="20" fill="url(#card-grad)" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1.5" />
+  <text x="600" y="270" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Astro × Cloudflare Pages</text>
+  <text x="600" y="330" text-anchor="middle" fill="#94a3b8" font-size="24" font-family="system-ui, -apple-system, sans-serif">Next Generation Jamstack Architecture</text>
+  <!-- Badges -->
+  <rect x="420" y="380" width="100" height="36" rx="18" fill="#6366f1" fill-opacity="0.4" />
+  <text x="470" y="404" text-anchor="middle" fill="#ffffff" font-size="16" font-family="system-ui, -apple-system, sans-serif">Astro</text>
+  <rect x="540" y="380" width="130" height="36" rx="18" fill="#ec4899" fill-opacity="0.4" />
+  <text x="605" y="404" text-anchor="middle" fill="#ffffff" font-size="16" font-family="system-ui, -apple-system, sans-serif">Cloudflare</text>
+  <rect x="690" y="380" width="110" height="36" rx="18" fill="#0ea5e9" fill-opacity="0.4" />
+  <text x="745" y="404" text-anchor="middle" fill="#ffffff" font-size="16" font-family="system-ui, -apple-system, sans-serif">Jamstack</text>
+</svg>

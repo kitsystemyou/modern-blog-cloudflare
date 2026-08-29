@@ -1,0 +1,16 @@
+---
+import { format } from 'date-fns';
+
+export interface Props {
+  date: Date;
+  className?: string;
+}
+
+const { date, className = '' } = Astro.props;
+const formattedDate = format(new Date(date), 'yyyy-MM-dd');
+const displayDate = format(new Date(date), 'MMM d, yyyy');
+---
+
+<time datetime={formattedDate} class={className}>
+  {displayDate}
+</time>

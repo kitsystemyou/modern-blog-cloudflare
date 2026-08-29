@@ -1,0 +1,52 @@
+# Decap CMS Configuration
+backend:
+  name: github
+  repo: kitsystemyou/modern-blog-cloudflare
+  branch: main
+  base_url: https://modern-blog-cloudflare.pages.dev
+  auth_endpoint: /api/auth
+
+# Enable local backend proxy when running `npm run cms` or `npx decap-server`
+local_backend: true
+
+# Media / Asset storage paths
+media_folder: "public/assets/images"
+public_folder: "/assets/images"
+
+# Editorial workflow (drafts/review/publish) - optional:
+publish_mode: simple
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{pubDate}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - {
+          label: "Publish Date",
+          name: "pubDate",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: "HH:mm",
+          format: "YYYY-MM-DDTHH:mm:ss.SSSZ"
+        }
+      - {
+          label: "Updated Date",
+          name: "updatedDate",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: "HH:mm",
+          format: "YYYY-MM-DDTHH:mm:ss.SSSZ",
+          required: false
+        }
+      - { label: "Hero Image", name: "heroImage", widget: "image", required: false, choose_url: true }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Tech"] }
+      - { label: "Featured Article", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Author", name: "author", widget: "string", default: "kitsystemyou", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
